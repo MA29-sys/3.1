@@ -1,9 +1,68 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="minutnik.MainWindow"
-        Title="minutnik">
-    Welcome to Avalonia!
+        Title="Minutnik"
+        Width="720"
+        Height="620"
+        MinWidth="560"
+        MinHeight="500"
+        WindowStartupLocation="CenterScreen">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto"
+          RowSpacing="16"
+          Margin="28">
+        <TextBlock Text="Minutnik"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center" />
+        <TextBlock x:Name="PhaseText"
+                   Grid.Row="1"
+                   Text="Praca"
+                   FontSize="18"
+                   HorizontalAlignment="Center" />
+        <TextBlock x:Name="TimerText"
+                   Grid.Row="2"
+                   Text="25:00"
+                   FontSize="64"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center" />
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="24">
+            <StackPanel Spacing="6">
+                <TextBlock Text="Praca (minuty)" />
+                <TextBox x:Name="WorkMinutesInput"
+                         Text="25"
+                         Width="140"
+                         PlaceholderText="np. 25,5" />
+            </StackPanel>
+            <StackPanel Spacing="6">
+                <TextBlock Text="Przerwa (minuty)" />
+                <TextBox x:Name="BreakMinutesInput"
+                         Text="5"
+                         Width="140"
+                         PlaceholderText="np. 5" />
+            </StackPanel>
+        </StackPanel>
+        <StackPanel Grid.Row="4"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="12">
+            <Button x:Name="StartPauseButton"
+                    Content="Start"
+                    Click="OnStartPauseClick" />
+            <Button Content="Reset"
+                    Click="OnResetClick" />
+            <TextBlock x:Name="CycleCountText"
+                       Text="Ukończone cykle: 0"
+                       VerticalAlignment="Center"
+                       Margin="8,0,0,0" />
+        </StackPanel>
+        <TextBlock x:Name="StatusText"
+                   Grid.Row="6"
+                   Text="Ustaw długości pracy i przerwy, a następnie wybierz Start."
+                   TextWrapping="Wrap"
+                   HorizontalAlignment="Center" />
+    </Grid>
 </Window>
