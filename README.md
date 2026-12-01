@@ -26,4 +26,4 @@ Testy uruchomiono 1 grudnia 2026 r. w małym harnessie .NET odwołującym się d
 
 W repozytorium i dostępnej historii nie ma zapisu pierwszej wiadomości do agenta, wyniku tokenizer playground ani nazwy i wersji modelu. Nie da się więc rzetelnie podać liczby tokenów dla wiadomości polskiej i angielskiej ani limitów kontekstu i odpowiedzi. Wynik nie został odtworzony z pamięci ani zastąpiony szacunkami. Do pełnego wykonania zadania należy dopisać cztery zmierzone wartości, nazwę narzędzia/modelu, źródła limitów i datę pomiaru.
 
-Wymagane osobne commity dla każdej prośby również nie są odtwarzalne: historia zawiera szablon i implementację, ale nie dokumentuje kolejnych próśb. Ręczna historia cykli ma osobny commit o wymaganej nazwie.
+Wymagane osobne commity dla każdej prośby również nie są odtwarzalne: historia zawiera szablon i implementację, ale nie dokumentuje kolejnych próśb. Historia cykli ma osobny commit o wymaganej nazwie, ale została zaimplementowana przez asystenta na prośbę użytkownika. Sam commit nie potwierdza, że uczeń wykonał blok własnoręcznie.
