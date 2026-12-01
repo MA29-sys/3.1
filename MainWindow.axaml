@@ -59,6 +59,12 @@
                        VerticalAlignment="Center"
                        Margin="8,0,0,0" />
         </StackPanel>
+        <StackPanel Grid.Row="5" Spacing="6">
+            <TextBlock Text="Historia ukończonych cykli"
+                       FontWeight="SemiBold" />
+            <ListBox x:Name="HistoryList"
+                     Height="150" />
+        </StackPanel>
         <TextBlock x:Name="StatusText"
                    Grid.Row="6"
                    Text="Ustaw długości pracy i przerwy, a następnie wybierz Start."

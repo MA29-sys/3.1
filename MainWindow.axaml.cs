@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -9,6 +10,7 @@ namespace minutnik;
 public partial class MainWindow : Window
 {
     private readonly DispatcherTimer _timer;
+    private readonly List<string> _history = new();
     private TimeSpan _workDuration = TimeSpan.FromMinutes(25);
     private TimeSpan _breakDuration = TimeSpan.FromMinutes(5);
     private TimeSpan _remainingTime = TimeSpan.FromMinutes(25);
@@ -66,28 +68,17 @@ public partial class MainWindow : Window
 
     private bool TryReadDuration(TextBox input, string label, out TimeSpan duration)
     {
-        duration = TimeSpan.Zero;
-        const NumberStyles styles = NumberStyles.AllowDecimalPoint |
-                                    NumberStyles.AllowLeadingWhite |
-                                    NumberStyles.AllowTrailingWhite;
-        if (!decimal.TryParse(input.Text, styles, CultureInfo.CurrentCulture, out var minutes) ||
-            minutes <= 0 ||
-            minutes > 600)
+        if (!TimerDurationParser.TryParse(
+                input.Text,
+                label,
+                CultureInfo.CurrentCulture,
+                out duration,
+                out var error))
         {
-            var separator = CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator;
-            StatusText.Text = $"Wpisz długość {label} większą od 0 i nie większą niż 600 minut. " +
-                              $"Separator dziesiętny: „{separator}”.";
+            StatusText.Text = error;
             return false;
         }
 
-        var seconds = decimal.ToInt32(decimal.Round(minutes * 60, 0, MidpointRounding.AwayFromZero));
-        if (seconds < 1)
-        {
-            StatusText.Text = "Długość musi wynosić co najmniej jedną sekundę.";
-            return false;
-        }
-
-        duration = TimeSpan.FromSeconds(seconds);
         return true;
     }
 
@@ -141,6 +132,8 @@ public partial class MainWindow : Window
         if (_isWorkSession)
         {
             _cycles++;
+            _history.Add($"{DateTime.Now:HH:mm} — cykl {_cycles}");
+            HistoryList.ItemsSource = _history.ToArray();
             CycleCountText.Text = $"Ukończone cykle: {_cycles}";
             _isWorkSession = false;
             _remainingTime = _breakDuration;
