@@ -20,7 +20,7 @@ Sprawdzone 1 grudnia 2026 r.:
 - Testy parsera `TimerDurationParser` w kulturze `pl-PL`: `25,5` daje `25:30`, `25.5` jest odrzucane. W `en-US` zachowanie jest odwrotne: `25.5` daje `25:30`, `25,5` jest odrzucane.
 - Parser odrzuca czas za krótki, zero i wartości powyżej 600 minut; dokładnie 600 minut jest akceptowane.
 
-Testy uruchomiono 1 grudnia 2026 r. w małym harnessie .NET odwołującym się do tego samego parsera, bez uruchamiania interfejsu aplikacji.
+Testy parsera uruchomiono 1 grudnia 2026 r. w małym harnessie .NET odwołującym się do tego samego parsera. Tego samego dnia uruchomiono również aplikację: przyciskiem Start włączono odliczanie, a następnie Pauza je zatrzymała. Nie czekano na ukończenie cyklu ani nie testowano dźwięku.
 
 ## Dane z eksperymentu promptowego — nieudokumentowane
 
