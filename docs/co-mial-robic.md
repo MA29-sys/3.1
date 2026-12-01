@@ -30,3 +30,17 @@
 - Czy po zakończeniu pracy lub przerwy powinien pojawić się dźwięk albo powiadomienie.
 - Czy Reset ma zachowywać ukończone cykle. Opis w punkcie 5 jest propozycją asystenta przygotowaną po prośbie użytkownika o samodzielny wybór; kod obecnie zachowuje licznik i historię.
 - Czy długości pracy i przerwy powinny być zapamiętywane między uruchomieniami.
+
+## Porównanie z siedmioma zasadami z zadania
+
+Pierwszy szkic powstał wstecznie po sprawdzeniu aplikacji, nie z pamięci sprzed lektury materiału; użytkownik poprosił asystenta o wypisanie kilku zasad, więc liczba zasad rzeczywiście odtworzonych z jego pamięci pozostaje nieznana.
+
+1. **25 minut pracy, 5 minut przerwy, obie wartości zmieniane w oknie** — zgodne z domyślnymi wartościami i polami edycji; walidacja dopuszcza wartości dodatnie do 600 minut.
+2. **Jeden przycisk start/pauza, drugi reset** — zgodne z widocznym interfejsem.
+3. **Widoczny licznik ukończonych cykli** — zgodne; licznik rośnie po zakończeniu pracy.
+4. **Po skończonej pracy przerwa zaczyna się sama** — zgodne; sprawdzono przejście na krótkich, testowych czasach.
+5. **Czas w formacie `mm:ss`** — zgodne i widoczne w interfejsie.
+6. **Interfejs po polsku, nazwy w kodzie po angielsku** — zgodne z interfejsem i kodem.
+7. **Bez dodatkowych bibliotek** — projekt używa zależności Avalonia wymaganych przez aplikację, bez dodanej biblioteki timera lub parsera.
+
+Sytuacja nieopisana w tych zasadach: Reset podczas przerwy przywraca fazę pracy i jej czas, ale zachowuje licznik oraz historię już ukończonych cykli; zachowanie sprawdzono w uruchomionej aplikacji. Propozycję, by ukończone cykle traktować jako historię i ich nie kasować, wybrał asystent po tym, jak użytkownik polecił mu samodzielnie zdecydować — nie jest to potwierdzenie wcześniejszej intencji użytkownika.
